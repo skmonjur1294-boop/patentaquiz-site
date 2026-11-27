@@ -22,10 +22,10 @@ def nav(prefix='', bn=False):
         links = f'<a href="{prefix}bn/">হোম</a><a href="{prefix}parole-chiave.html">কি-ওয়ার্ড</a><a href="{prefix}capitoli.html">অধ্যায়</a><a href="{prefix}index.html">Italiano</a><a class="cta" href="{prefix}bn/#download">ডাউনলোড</a>'
     else:
         links = f'<a href="{prefix}capitoli.html">Capitoli</a><a href="{prefix}parole-chiave.html">Parole chiave</a><a href="{prefix}esame-patente-b.html">Esame</a><a href="{prefix}bn/">বাংলা</a><a class="cta" href="{prefix}index.html#scarica">Scarica</a>'
-    return f'<header class="top"><div class="wrap"><nav><a class="logo" href="{prefix}index.html"><img src="{prefix}icon.png" alt="Patenta">Patenta</a><div class="links">{links}</div></nav></div></header>'
+    return f'<header class="top"><div class="wrap"><nav><a class="logo" href="{prefix}index.html"><img src="{prefix}icon.png" alt="Patentiamo">Patentiamo</a><div class="links">{links}</div></nav></div></header>'
 
 def foot(prefix=''):
-    return (f'<footer><div class="wrap"><div><b style="color:#fff">Patenta</b> · Quiz Patente B<br>© 2026 Patenta. App indipendente, non è un&#39;app ufficiale del Ministero delle Infrastrutture e dei Trasporti.</div>'
+    return (f'<footer><div class="wrap"><div><b style="color:#fff">Patentiamo</b> · Quiz Patente B<br>© 2026 Patentiamo. App indipendente, non è un&#39;app ufficiale del Ministero delle Infrastrutture e dei Trasporti.</div>'
             f'<div><a href="{prefix}capitoli.html">Capitoli</a><a href="{prefix}parole-chiave.html">Parole chiave</a><a href="{prefix}esame-patente-b.html">Esame</a><a href="{prefix}bn/">বাংলা</a><a href="{prefix}privacy.html">Privacy</a><a href="{prefix}delete-account.html">Elimina account</a><a href="mailto:info@patentaquiz.com">info@patentaquiz.com</a></div></div></footer></body></html>')
 
 def crumbs(items):
@@ -33,7 +33,7 @@ def crumbs(items):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(items)]}
 
 CTA = ('<div class="band" style="margin-top:36px"><div><h2>Studia tutto questo nell\'app</h2><p>Domande, spiegazioni in bengalese, esami simulati. Gratis, presto su Google Play. · অ্যাপে সব শিখুন।</p></div>'
-       '<a class="btn gold" href="index.html#scarica">Scopri Patenta</a></div>')
+       '<a class="btn gold" href="index.html#scarica">Scopri Patentiamo</a></div>')
 
 # ---------- parole chiave ----------
 words = D['words']
@@ -55,7 +55,7 @@ body = f'''<main class="page"><div class="wrap">
 <h2 id="falso">❌ Sempre FALSO ({len(falso)})</h2>{table(falso)}
 {CTA}</div></main>'''
 open('parole-chiave.html', 'w').write(head(f'Parole chiave quiz patente B: {len(words)} parole sempre vere o false', f'Le {len(words)} parole che nei {TOTAL} quiz ufficiali della patente B sono sempre VERE o sempre FALSE, con il significato in bengalese.', '/parole-chiave.html',
-     ld=[faq, crumbs([('Patenta', '/'), ('Parole chiave', '/parole-chiave.html')])]) + nav() + body + foot())
+     ld=[faq, crumbs([('Patentiamo', '/'), ('Parole chiave', '/parole-chiave.html')])]) + nav() + body + foot())
 
 # ---------- capitoli ----------
 cards = ''.join(f'<div class="feat"><div><div class="kicker" style="font-size:12px">Capitolo {c["id"]}</div><h3>{E(c["it"])}</h3><p>{E(c["off"])}</p><span class="bn">{E(c["bn"])}</span>'
@@ -70,13 +70,13 @@ body = f'''<main class="page"><div class="wrap">
 <div class="grid">{cards}</div>
 {CTA}</div></main>'''
 open('capitoli.html', 'w').write(head('I 25 capitoli della teoria patente B: programma e domande', f'Tutti i 25 capitoli del quiz patente B con il numero di domande ufficiali per capitolo ({TOTAL} in totale), anche in bengalese.', '/capitoli.html',
-     ld=[itemlist, crumbs([('Patenta', '/'), ('Capitoli', '/capitoli.html')])]) + nav() + body + foot())
+     ld=[itemlist, crumbs([('Patentiamo', '/'), ('Capitoli', '/capitoli.html')])]) + nav() + body + foot())
 
 # ---------- esame ----------
 faqx = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": "Com'è fatto l'esame di teoria della patente B?", "acceptedAnswer": {"@type": "Answer", "text": "Sono 30 affermazioni a cui rispondere Vero o Falso in 20 minuti, al computer. Si passa con al massimo 3 errori."}},
-    {"@type": "Question", "name": "Da dove vengono le domande?", "acceptedAnswer": {"@type": "Answer", "text": f"Dall'elenco ufficiale delle domande del quiz patente B, diviso in 25 capitoli. Nell'app Patenta ci sono tutte le {TOTAL} domande."}},
-    {"@type": "Question", "name": "Come studiare se l'italiano non è la mia lingua?", "acceptedAnswer": {"@type": "Answer", "text": "Studia per capitoli, leggi la spiegazione di ogni frase nella tua lingua, impara le parole chiave e fai molti esami simulati. Patenta ha le spiegazioni in bengalese e la traduzione di ogni parola."}}]}
+    {"@type": "Question", "name": "Da dove vengono le domande?", "acceptedAnswer": {"@type": "Answer", "text": f"Dall'elenco ufficiale delle domande del quiz patente B, diviso in 25 capitoli. Nell'app Patentiamo ci sono tutte le {TOTAL} domande."}},
+    {"@type": "Question", "name": "Come studiare se l'italiano non è la mia lingua?", "acceptedAnswer": {"@type": "Answer", "text": "Studia per capitoli, leggi la spiegazione di ogni frase nella tua lingua, impara le parole chiave e fai molti esami simulati. Patentiamo ha le spiegazioni in bengalese e la traduzione di ogni parola."}}]}
 body = f'''<main class="page"><div class="wrap">
 <div class="kicker">Guida · গাইড</div>
 <h1>Esame di teoria patente B: come funziona e come prepararsi</h1>
@@ -95,13 +95,13 @@ body = f'''<main class="page"><div class="wrap">
 <div class="step"><h3>Esami simulati</h3><p>Quando passi più esami simulati di fila con 0-3 errori, sei pronto.</p></div>
 </div>
 <h2 class="bn">বাংলায় সংক্ষেপে</h2>
-<p class="bn">একটি করে অধ্যায় পড়ুন, প্রতিটি বাক্যের ব্যাখ্যা বুঝুন, কঠিন শব্দের অর্থ দেখুন, ফাঁদের শব্দগুলো (যেমন «solo», «sempre») মনে রাখুন, ভুলগুলো বারবার অনুশীলন করুন, আর নিয়মিত মক টেস্ট দিন। Patenta অ্যাপে সবকিছু বাংলা ব্যাখ্যাসহ আছে।</p>
+<p class="bn">একটি করে অধ্যায় পড়ুন, প্রতিটি বাক্যের ব্যাখ্যা বুঝুন, কঠিন শব্দের অর্থ দেখুন, ফাঁদের শব্দগুলো (যেমন «solo», «sempre») মনে রাখুন, ভুলগুলো বারবার অনুশীলন করুন, আর নিয়মিত মক টেস্ট দিন। Patentiamo অ্যাপে সবকিছু বাংলা ব্যাখ্যাসহ আছে।</p>
 {CTA}</div></main>'''
 open('esame-patente-b.html', 'w').write(head('Esame teoria patente B: come funziona e come prepararsi (anche in bengalese)', "Com'è fatto il quiz della patente B (30 domande, 20 minuti, massimo 3 errori) e un metodo di studio in 5 passi, con guida in bengalese.", '/esame-patente-b.html',
-     ld=[faqx, crumbs([('Patenta', '/'), ('Esame patente B', '/esame-patente-b.html')])]) + nav() + body + foot())
+     ld=[faqx, crumbs([('Patentiamo', '/'), ('Esame patente B', '/esame-patente-b.html')])]) + nav() + body + foot())
 
 # ---------- Bengali home ----------
-appld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Patenta: Quiz Patente B", "operatingSystem": "Android", "applicationCategory": "EducationalApplication",
+appld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Patentiamo: Quiz Patente", "operatingSystem": "Android", "applicationCategory": "EducationalApplication",
          "inLanguage": "bn", "description": "ইতালির ড্রাইভিং লাইসেন্স B থিওরি পরীক্ষার প্রস্তুতি অ্যাপ, প্রতিটি প্রশ্নের বাংলা ব্যাখ্যাসহ।", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
 body = f'''<div class="hero"><div class="wrap"><div>
 <span class="pill"><i></i>শীঘ্রই Google Play-তে</span>
@@ -122,9 +122,9 @@ body = f'''<div class="hero"><div class="wrap"><div>
 <div class="feat"><img src="../img/tutor.jpg" alt="শব্দের অর্থ" loading="lazy"><div><h3>শব্দের বাংলা অর্থ</h3><p>যেকোনো ইতালিয়ান শব্দে চাপ দিলেই বাংলা অর্থ।</p></div></div>
 </div>
 <h2 style="margin-top:44px">কীভাবে পড়বেন</h2><p>একটি করে অধ্যায় পড়ুন → ব্যাখ্যা বুঝুন → ভুলগুলো আবার অনুশীলন করুন → মক টেস্ট দিন। বিস্তারিত গাইড: <a href="../esame-patente-b.html">Esame patente B</a> · <a href="../capitoli.html">২৫ অধ্যায়</a></p>
-<div id="download" class="band" style="margin-top:36px"><div><h2>শীঘ্রই Google Play-তে, বিনামূল্যে</h2><p>টেস্টার হতে চাইলে আমাদের ইমেইল করুন।</p></div><a class="btn gold" href="mailto:info@patentaquiz.com?subject=Tester%20Patenta">✉ টেস্টার হন</a></div>
+<div id="download" class="band" style="margin-top:36px"><div><h2>শীঘ্রই Google Play-তে, বিনামূল্যে</h2><p>টেস্টার হতে চাইলে আমাদের ইমেইল করুন।</p></div><a class="btn gold" href="mailto:info@patentaquiz.com?subject=Tester%20Patentiamo">✉ টেস্টার হন</a></div>
 </div></section>'''
-open('bn/index.html', 'w').write(head('ইতালির ড্রাইভিং লাইসেন্স B কুইজ বাংলায় · Patenta', f'ইতালির পাতেন্তে B থিওরি পরীক্ষার প্রস্তুতি: {TOTAL}টি অফিসিয়াল প্রশ্ন, বাংলা ব্যাখ্যা, মক টেস্ট। বিনামূল্যে, অফলাইনে চলে।', '/bn/', lang='bn',
+open('bn/index.html', 'w').write(head('ইতালির ড্রাইভিং লাইসেন্স B কুইজ বাংলায় · Patentiamo', f'ইতালির পাতেন্তে B থিওরি পরীক্ষার প্রস্তুতি: {TOTAL}টি অফিসিয়াল প্রশ্ন, বাংলা ব্যাখ্যা, মক টেস্ট। বিনামূল্যে, অফলাইনে চলে।', '/bn/', lang='bn',
      alt={'it': '/', 'bn': '/bn/'}, ld=[appld], prefix='../') + nav('../', bn=True) + body + foot('../'))
 
 # ---------- sitemap ----------
