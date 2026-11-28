@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://patentaquiz.com/sitemap.xml
+Sitemap: https://patentiamo.it/sitemap.xml

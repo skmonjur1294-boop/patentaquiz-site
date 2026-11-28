@@ -3,7 +3,7 @@
 import json, os, html
 D = json.load(open(os.path.join(os.path.dirname(__file__), 'data.json')))
 E = html.escape
-SITE = 'https://patentaquiz.com'
+SITE = 'https://patentiamo.it'
 TOTAL = f"{D['total']:,}".replace(',', '.')
 
 def head(title, desc, path, lang='it', alt=None, ld=None, prefix=''):
@@ -26,7 +26,7 @@ def nav(prefix='', bn=False):
 
 def foot(prefix=''):
     return (f'<footer><div class="wrap"><div><b style="color:#fff">Patentiamo</b> · Quiz Patente B<br>© 2026 Patentiamo. App indipendente, non è un&#39;app ufficiale del Ministero delle Infrastrutture e dei Trasporti.</div>'
-            f'<div><a href="{prefix}capitoli.html">Capitoli</a><a href="{prefix}parole-chiave.html">Parole chiave</a><a href="{prefix}esame-patente-b.html">Esame</a><a href="{prefix}bn/">বাংলা</a><a href="{prefix}privacy.html">Privacy</a><a href="{prefix}delete-account.html">Elimina account</a><a href="mailto:info@patentaquiz.com">info@patentaquiz.com</a></div></div></footer></body></html>')
+            f'<div><a href="{prefix}capitoli.html">Capitoli</a><a href="{prefix}parole-chiave.html">Parole chiave</a><a href="{prefix}esame-patente-b.html">Esame</a><a href="{prefix}bn/">বাংলা</a><a href="{prefix}privacy.html">Privacy</a><a href="{prefix}delete-account.html">Elimina account</a><a href="mailto:info@patentiamo.it">info@patentiamo.it</a></div></div></footer></body></html>')
 
 def crumbs(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -122,7 +122,7 @@ body = f'''<div class="hero"><div class="wrap"><div>
 <div class="feat"><img src="../img/tutor.jpg" alt="শব্দের অর্থ" loading="lazy"><div><h3>শব্দের বাংলা অর্থ</h3><p>যেকোনো ইতালিয়ান শব্দে চাপ দিলেই বাংলা অর্থ।</p></div></div>
 </div>
 <h2 style="margin-top:44px">কীভাবে পড়বেন</h2><p>একটি করে অধ্যায় পড়ুন → ব্যাখ্যা বুঝুন → ভুলগুলো আবার অনুশীলন করুন → মক টেস্ট দিন। বিস্তারিত গাইড: <a href="../esame-patente-b.html">Esame patente B</a> · <a href="../capitoli.html">২৫ অধ্যায়</a></p>
-<div id="download" class="band" style="margin-top:36px"><div><h2>শীঘ্রই Google Play-তে, বিনামূল্যে</h2><p>টেস্টার হতে চাইলে আমাদের ইমেইল করুন।</p></div><a class="btn gold" href="mailto:info@patentaquiz.com?subject=Tester%20Patentiamo">✉ টেস্টার হন</a></div>
+<div id="download" class="band" style="margin-top:36px"><div><h2>শীঘ্রই Google Play-তে, বিনামূল্যে</h2><p>টেস্টার হতে চাইলে আমাদের ইমেইল করুন।</p></div><a class="btn gold" href="mailto:info@patentiamo.it?subject=Tester%20Patentiamo">✉ টেস্টার হন</a></div>
 </div></section>'''
 open('bn/index.html', 'w').write(head('ইতালির ড্রাইভিং লাইসেন্স B কুইজ বাংলায় · Patentiamo', f'ইতালির পাতেন্তে B থিওরি পরীক্ষার প্রস্তুতি: {TOTAL}টি অফিসিয়াল প্রশ্ন, বাংলা ব্যাখ্যা, মক টেস্ট। বিনামূল্যে, অফলাইনে চলে।', '/bn/', lang='bn',
      alt={'it': '/', 'bn': '/bn/'}, ld=[appld], prefix='../') + nav('../', bn=True) + body + foot('../'))
