@@ -4,6 +4,8 @@ import json, os, html
 D = json.load(open(os.path.join(os.path.dirname(__file__), 'data.json')))
 E = html.escape
 SITE = 'https://patentiamo.it'
+import datetime
+LASTMOD = datetime.date.today().isoformat()
 TOTAL = f"{D['total']:,}".replace(',', '.')
 
 def head(title, desc, path, lang='it', alt=None, ld=None, prefix=''):
@@ -13,7 +15,7 @@ def head(title, desc, path, lang='it', alt=None, ld=None, prefix=''):
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<meta name="theme-color" content="#0B1530"><title>{E(title)}</title><meta name="description" content="{E(desc)}">'
-            f'<link rel="canonical" href="{SITE}{path}">{alts}<link rel="stylesheet" href="{prefix}style.css"><link rel="icon" href="{prefix}icon.png">'
+            f'<link rel="canonical" href="{SITE}{path}">{alts}<link rel="stylesheet" href="{prefix}style.css"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">'
             f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{SITE}/img/og.jpg">'
             f'<meta property="og:url" content="{SITE}{path}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">{lds}</head><body>')
 
@@ -22,7 +24,7 @@ def nav(prefix='', bn=False):
         links = f'<a href="{prefix}bn/">হোম</a><a href="{prefix}parole-chiave.html">কি-ওয়ার্ড</a><a href="{prefix}capitoli.html">অধ্যায়</a><a href="{prefix}index.html">Italiano</a><a class="cta" href="{prefix}bn/#download">ডাউনলোড</a>'
     else:
         links = f'<a href="{prefix}capitoli.html">Capitoli</a><a href="{prefix}parole-chiave.html">Parole chiave</a><a href="{prefix}esame-patente-b.html">Esame</a><a href="{prefix}bn/">বাংলা</a><a class="cta" href="{prefix}index.html#scarica">Scarica</a>'
-    return f'<header class="top"><div class="wrap"><nav><a class="logo" href="{prefix}index.html"><img src="{prefix}icon.png" alt="Patentiamo">Patentiamo</a><div class="links">{links}</div></nav></div></header>'
+    return f'<header class="top"><div class="wrap"><nav><a class="logo" href="{prefix}index.html"><img src="{prefix}logo-64.png" width="32" height="32" alt="">Patentiamo</a><div class="links">{links}</div></nav></div></header>'
 
 def foot(prefix=''):
     return (f'<footer><div class="wrap"><div><b style="color:#fff">Patentiamo</b> · Quiz Patente B<br>© 2026 Patentiamo. App indipendente, non è un&#39;app ufficiale del Ministero delle Infrastrutture e dei Trasporti.</div>'
@@ -101,25 +103,27 @@ open('esame-patente-b.html', 'w').write(head('Esame teoria patente B: come funzi
      ld=[faqx, crumbs([('Patentiamo', '/'), ('Esame patente B', '/esame-patente-b.html')])]) + nav() + body + foot())
 
 # ---------- Bengali home ----------
-appld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Patentiamo: Quiz Patente", "operatingSystem": "Android", "applicationCategory": "EducationalApplication",
+appld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Patentiamo: Quiz Patente B", "operatingSystem": "Android", "applicationCategory": "EducationalApplication",
          "inLanguage": "bn", "description": "ইতালির ড্রাইভিং লাইসেন্স B থিওরি পরীক্ষার প্রস্তুতি অ্যাপ, প্রতিটি প্রশ্নের বাংলা ব্যাখ্যাসহ।", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
 body = f'''<div class="hero"><div class="wrap"><div>
 <span class="pill"><i></i>শীঘ্রই Google Play-তে</span>
 <h1 class="bn">ইতালির ড্রাইভিং লাইসেন্স <span>B</span>, এবার বাংলায় শিখুন</h1>
 <p class="lead bn">{TOTAL}টি অফিসিয়াল প্রশ্ন, প্রতিটির সহজ বাংলা ব্যাখ্যা, আসল পরীক্ষার মতো মক টেস্ট আর যেকোনো ইতালিয়ান শব্দের বাংলা অর্থ। বিজ্ঞাপন নেই, ইন্টারনেট ছাড়াও চলে।</p>
-<div class="btns"><a class="btn gold" href="#download">▶ Google Play<small>শীঘ্রই আসছে</small></a><a class="btn ghost" href="../index.html">Italiano</a></div></div>
-<div><div class="phone"><div class="screen"><div class="sbar"><b>প্রশ্ন ৭ / ৩০</b><span>বিপদ সংকেত</span></div>
-<div class="q"><svg class="sign" viewBox="0 0 100 88"><polygon points="50,6 96,84 4,84" fill="#fff" stroke="#DC2626" stroke-width="9" stroke-linejoin="round"/><path d="M50 34v26M50 68v4" stroke="#111" stroke-width="8" stroke-linecap="round"/></svg>
-<p>Il segnale raffigurato è un segnale di <mark>pericolo</mark></p><div class="tr bn">ছবির সংকেতটি একটি বিপদ সংকেত (segnale di pericolo)।</div></div>
+<div class="btns"><!-- GOOGLE PLAY: see README.md, "Google Play badge" -->
+<a class="btn gold play-soon" href="#download">▶ Google Play<small>শীঘ্রই আসছে</small></a><a class="btn ghost" href="../index.html">Italiano</a></div></div>
+<div><div class="phone"><div class="screen"><div class="sbar"><p class="qn">প্রশ্ন ৭ / ৩০</p>
+<p class="qc">বিপদ সংকেত</p></div>
+<div class="q"><img class="sign" src="../img/segnale-pericolo.svg" width="70" height="62" alt="বিপদ সংকেত (segnale di pericolo generico)">
+<p>Il segnale raffigurato è un segnale di <span class="hl">pericolo</span></p><div class="tr bn">ছবির সংকেতটি একটি বিপদ সংকেত (segnale di pericolo)।</div></div>
 <div class="vf"><div class="v">✓ VERO</div><div>FALSO</div></div></div></div></div></div></div>
 <section><div class="wrap bn"><div class="kicker">ফিচার</div><h2>পরীক্ষায় পাস করতে যা দরকার</h2>
 <div class="grid">
-<div class="feat"><img src="../img/study.jpg" alt="অধ্যায় অনুযায়ী পড়াশোনা" loading="lazy"><div><h3>২৫ অধ্যায়</h3><p>সব প্রশ্ন অধ্যায় অনুযায়ী, প্রতিটি বাক্যের বাংলা ব্যাখ্যা।</p></div></div>
-<div class="feat"><img src="../img/exam.jpg" alt="মক টেস্ট" loading="lazy"><div><h3>আসল পরীক্ষার মতো</h3><p>৩০ প্রশ্ন, ২০ মিনিট, সর্বোচ্চ ৩টি ভুল।</p></div></div>
-<div class="feat"><img src="../img/keywords.jpg" alt="কি-ওয়ার্ড" loading="lazy"><div><h3>কি-ওয়ার্ড</h3><p>যে শব্দ থাকলে উত্তর সবসময় সত্য বা মিথ্যা। <a href="../parole-chiave.html">তালিকা দেখুন</a></p></div></div>
-<div class="feat"><img src="../img/signs.jpg" alt="ট্রাফিক সাইন" loading="lazy"><div><h3>সব ট্রাফিক সাইন</h3><p>প্রতিটি সাইনের অর্থ ও নিয়ম।</p></div></div>
-<div class="feat"><img src="../img/ebook.jpg" alt="ই-বুক" loading="lazy"><div><h3>ই-বুক</h3><p>২৫ অধ্যায়ের পূর্ণ থিওরি, অফলাইনেও পড়া যায়।</p></div></div>
-<div class="feat"><img src="../img/tutor.jpg" alt="শব্দের অর্থ" loading="lazy"><div><h3>শব্দের বাংলা অর্থ</h3><p>যেকোনো ইতালিয়ান শব্দে চাপ দিলেই বাংলা অর্থ।</p></div></div>
+<div class="feat"><img src="../img/study.jpg" width="640" height="420" alt="অধ্যায় অনুযায়ী পড়াশোনা" loading="lazy"><div><h3>২৫ অধ্যায়</h3><p>সব প্রশ্ন অধ্যায় অনুযায়ী, প্রতিটি বাক্যের বাংলা ব্যাখ্যা।</p></div></div>
+<div class="feat"><img src="../img/exam.jpg" width="640" height="420" alt="মক টেস্ট" loading="lazy"><div><h3>আসল পরীক্ষার মতো</h3><p>৩০ প্রশ্ন, ২০ মিনিট, সর্বোচ্চ ৩টি ভুল।</p></div></div>
+<div class="feat"><img src="../img/keywords.jpg" width="640" height="160" alt="কি-ওয়ার্ড" loading="lazy"><div><h3>কি-ওয়ার্ড</h3><p>যে শব্দ থাকলে উত্তর সবসময় সত্য বা মিথ্যা। <a href="../parole-chiave.html">তালিকা দেখুন</a></p></div></div>
+<div class="feat"><img src="../img/signs.jpg" width="640" height="160" alt="ট্রাফিক সাইন" loading="lazy"><div><h3>সব ট্রাফিক সাইন</h3><p>প্রতিটি সাইনের অর্থ ও নিয়ম।</p></div></div>
+<div class="feat"><img src="../img/ebook.jpg" width="640" height="160" alt="ই-বুক" loading="lazy"><div><h3>ই-বুক</h3><p>২৫ অধ্যায়ের পূর্ণ থিওরি, অফলাইনেও পড়া যায়।</p></div></div>
+<div class="feat"><img src="../img/tutor.jpg" width="640" height="160" alt="শব্দের অর্থ" loading="lazy"><div><h3>শব্দের বাংলা অর্থ</h3><p>যেকোনো ইতালিয়ান শব্দে চাপ দিলেই বাংলা অর্থ।</p></div></div>
 </div>
 <h2 style="margin-top:44px">কীভাবে পড়বেন</h2><p>একটি করে অধ্যায় পড়ুন → ব্যাখ্যা বুঝুন → ভুলগুলো আবার অনুশীলন করুন → মক টেস্ট দিন। বিস্তারিত গাইড: <a href="../esame-patente-b.html">Esame patente B</a> · <a href="../capitoli.html">২৫ অধ্যায়</a></p>
 <div id="download" class="band" style="margin-top:36px"><div><h2>শীঘ্রই Google Play-তে, বিনামূল্যে</h2><p>টেস্টার হতে চাইলে আমাদের ইমেইল করুন।</p></div><a class="btn gold" href="mailto:info@patentiamo.it?subject=Tester%20Patentiamo">✉ টেস্টার হন</a></div>
@@ -130,5 +134,5 @@ open('bn/index.html', 'w').write(head('ইতালির ড্রাইভি�
 # ---------- sitemap ----------
 pages = [('/', '1.0'), ('/bn/', '0.9'), ('/parole-chiave.html', '0.8'), ('/capitoli.html', '0.8'), ('/esame-patente-b.html', '0.8'), ('/privacy.html', '0.3'), ('/delete-account.html', '0.3')]
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>2026-11-27</lastmod><priority>{pr}</priority></url>\n' for p, pr in pages) + '</urlset>\n')
+    ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{LASTMOD}</lastmod><priority>{pr}</priority></url>\n' for p, pr in pages) + '</urlset>\n')
 print('ok')
